@@ -65,3 +65,6 @@ if [[ -x "$HOME/miniconda3/bin/conda" ]]; then
   }
 fi
 
+
+# opencode
+export PATH=/Users/serafi/.opencode/bin:$PATH

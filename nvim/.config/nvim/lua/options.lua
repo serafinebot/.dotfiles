@@ -21,8 +21,12 @@ vim.opt.signcolumn = "yes"
 vim.opt.guicursor = "n-v-i-c-r-t:block"
 
 -- indentation
+-- NOTE: keep this to autoindent only. `smartindent` is C-oriented: it adds a
+-- level after lines starting with keywords like `if` and never dedents after
+-- `return`/`pass`, which breaks Python in buffers whose indentexpr is not set
+-- or fails. Real filetypes get indentation from their indentexpr (built-in
+-- filetype scripts or treesitter), which already covers this.
 vim.opt.autoindent = true
-vim.opt.smartindent = true
 vim.opt.wrap = false
 
 -- search

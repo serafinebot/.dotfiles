@@ -8,7 +8,7 @@ line-length = 160
 indent-width = 2
 
 # Assume Python 3.8 syntax (gates which pyupgrade rules apply).
-target-version = "py38"
+target-version = "py314"
 
 # Directories never linted.
 exclude = [
@@ -136,6 +136,8 @@ ignore = [
 	"T203",     # p-print
 	"TRY003",   # raise-vanilla-args
 	"CPY001",   # missing copyright notice
+	"TRY002",   # create your own exception
+	"EM102",    # f-string in exception
 ]
 
 # With --fix / code actions, every fixable rule may auto-fix.

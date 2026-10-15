@@ -23,8 +23,15 @@ return {
 
     vim.api.nvim_create_autocmd("FileType", {
       callback = function(args)
+        -- Start treesitter highlighting for any filetype that has a parser...
         if pcall(vim.treesitter.start, args.buf) then
-          vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          -- ...but use treesitter indentation only as a fallback. Neovim's
+          -- built-in indent scripts (python, lua, javascript, ...) are more
+          -- reliable, e.g. they correctly dedent after `return` / one-line
+          -- `if` statements, which treesitter's indentexpr often misses.
+          if vim.bo[args.buf].indentexpr == "" then
+            vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+          end
         end
       end,
     })
