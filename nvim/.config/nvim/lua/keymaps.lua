@@ -39,9 +39,64 @@ vim.keymap.set("n", "N", "Nzzzv")
 vim.keymap.set("v", ">", ">gv")
 vim.keymap.set("v", "<", "<gv")
 
--- move selected block
-vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
-vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
+-- move selected block up (K) / down (J), re-indenting it for its new
+-- context while preserving the block's internal relative indentation: the
+-- first line is re-indented with the indentexpr (=) and the rest shift by
+-- the same delta. A plain gv=gv cannot do this: "=" derives each line's
+-- indent independently, and a moved line whose old indent is shallower
+-- than its new previous line is indistinguishable from a block-exit (it
+-- would stay unindented instead of rejoining the moved block).
+local function move_and_reindent(down)
+  -- endpoints of the active visual selection
+  local a, b = vim.fn.line("."), vim.fn.line("v")
+  local first, last = math.min(a, b), math.max(a, b)
+  local old = {}
+  for l = first, last do
+    old[l - first + 1] = vim.fn.indent(l)
+  end
+
+  -- leave visual mode, then move with an explicit numeric range
+  -- (:m N places the block after line N; 0 = top of file)
+  vim.cmd([[execute "normal! \e"]])
+  local target
+  if down then
+    target = last + 1
+    if target > vim.fn.line("$") then
+      target = vim.fn.line("$")
+    end
+  else
+    target = math.max(first - 2, 0)
+  end
+  vim.cmd(string.format("%d,%dm %d", first, last, target))
+
+  -- compute where the block landed: moving down, the block's own removal
+  -- shifts the insertion point up; moving up (or to top), it sits after target
+  local nfirst
+  if target >= last then
+    nfirst = target - (last - first)
+  else
+    nfirst = target + 1
+  end
+  local nlast = nfirst + (last - first)
+
+  -- let the indentexpr place the first line, then shift the rest equally
+  vim.api.nvim_win_set_cursor(0, { nfirst, 0 })
+  vim.cmd("normal! ==")
+  local delta = vim.fn.indent(nfirst) - old[1]
+
+  for l = nfirst + 1, nlast do
+    local w = math.max(old[l - nfirst + 1] + delta, 0)
+    vim.fn.setline(l, (vim.fn.getline(l):gsub("^ *", string.rep(" ", w))))
+  end
+
+  -- reselect the moved block
+  vim.fn.setpos("'<", { 0, nfirst, 1, 0 })
+  vim.fn.setpos("'>", { 0, nlast, 1, 0 })
+  vim.cmd("normal! gv")
+end
+
+vim.keymap.set("v", "K", function() move_and_reindent(false) end)
+vim.keymap.set("v", "J", function() move_and_reindent(true) end)
 
 -- quality of life keymaps
 vim.keymap.set("n", "<leader>w", "<cmd>write<cr>")

@@ -138,6 +138,16 @@ ignore = [
 	"CPY001",   # missing copyright notice
 	"TRY002",   # create your own exception
 	"EM102",    # f-string in exception
+	"C901",     # function is too complex
+	"S311",     # standard pseudo-random generators are not suitable for cryptographic purposes
+	"N816",     # variable in global scope should not be mixedcase
+	"INP001",   # file is part of an implicit namespace package
+	"N812",     # lowercase imported as non-lowercase
+	"PLR0917",  # too many positional arguments
+	"D401",     # first line of docstring should be in imperative mood
+	"D205",     # 1 blank line required between summary line and description
+	"D209",     # multi-line docstring closing quotes should be on a separate line
+	"D104",     # missing docstring in public package
 ]
 
 # With --fix / code actions, every fixable rule may auto-fix.

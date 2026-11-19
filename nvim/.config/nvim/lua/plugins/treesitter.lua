@@ -25,10 +25,12 @@ return {
       callback = function(args)
         -- Start treesitter highlighting for any filetype that has a parser...
         if pcall(vim.treesitter.start, args.buf) then
-          -- ...but use treesitter indentation only as a fallback. Neovim's
-          -- built-in indent scripts (python, lua, javascript, ...) are more
-          -- reliable, e.g. they correctly dedent after `return` / one-line
-          -- `if` statements, which treesitter's indentexpr often misses.
+          -- ...but use treesitter indentation only as a fallback, when the
+          -- filetype has no built-in indent script (python and lua have
+          -- their own: python is patched in after/indent/python.lua).
+          -- Treesitter derives indent from the parse tree, but python's
+          -- tree derives from indentation, so re-indenting broken files
+          -- with it is unreliable.
           if vim.bo[args.buf].indentexpr == "" then
             vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
           end
