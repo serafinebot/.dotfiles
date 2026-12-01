@@ -148,6 +148,7 @@ ignore = [
 	"D205",     # 1 blank line required between summary line and description
 	"D209",     # multi-line docstring closing quotes should be on a separate line
 	"D104",     # missing docstring in public package
+	"ARG002",   # unused method argument
 ]
 
 # With --fix / code actions, every fixable rule may auto-fix.

@@ -11,6 +11,13 @@ vim.g.maplocalleader = " "
 vim.opt.mouse = "a"
 vim.opt.backspace = { "indent", "eol", "start" }
 
+-- filetype detections missing from Neovim's defaults
+vim.filetype.add({
+  extension = {
+    lark = "lark", -- Lark parser grammars (syntax in after/syntax/lark.vim)
+  },
+})
+
 -- view
 vim.opt.number = true
 vim.opt.relativenumber = true

@@ -1,0 +1,27 @@
+{
+	"lastChangelogVersion": "1.7.0",
+	"defaultProvider": "antigravity",
+	"defaultModel": "gemini-4-neon",
+	"defaultThinkingLevel": "high",
+	"hideThinkingBlock": true,
+	"packages": [
+		"npm:pi-read-mode",
+		"npm:@narumitw/pi-lsp",
+		"npm:@narumitw/pi-plan-mode",
+		"npm:@narumitw/pi-file-context",
+		"npm:@narumitw/pi-btw",
+		"npm:pi-antigravity"
+	],
+	"extensionChangelogVersions": {
+		"{\"source\":\"npm:@narumitw/pi-lsp\",\"scope\":\"user\"}": "0.49.12",
+		"{\"source\":\"npm:@narumitw/pi-plan-mode\",\"scope\":\"user\"}": "0.63.4",
+		"{\"source\":\"npm:@narumitw/pi-file-context\",\"scope\":\"user\"}": "0.54.6",
+		"{\"source\":\"npm:@narumitw/pi-btw\",\"scope\":\"user\"}": "0.65.0"
+	},
+	"app.model.cycleForward": "alt+p",
+	"app.model.cycleBackward": "alt+shift+p",
+	"tui.editor.cursorUp": ["up", "ctrl+p"],
+	"tui.editor.cursorDown": ["down", "ctrl+n"],
+	"tui.select.up": ["up", "ctrl+p"],
+	"tui.select.down": ["down", "ctrl+n"],
+}

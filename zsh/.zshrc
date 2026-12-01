@@ -68,3 +68,7 @@ fi
 
 # opencode
 export PATH=/Users/serafi/.opencode/bin:$PATH
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/serafi/.local/bin:$PATH"
